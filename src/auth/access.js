@@ -15,8 +15,8 @@
  * one side, access fails closed instead of open.
  */
 
-const { db } = require('./data');
-const { forbidden, notFound, clarify } = require('./errors');
+const { db } = require('../store/data');
+const { forbidden, notFound, clarify } = require('../lib/errors');
 
 /**
  * @typedef {{ id: string, role: 'teen'|'parent'|'coach', studentIds: Set<string> }} Caller

@@ -3,8 +3,8 @@
 // Every example in data/sample_calls.json must come back exactly as published.
 
 const { test, beforeEach } = require('node:test');
-const { request, app, reset, assert } = require('./helpers');
-const samples = require('../data/sample_calls.json');
+const { request, app, reset, assert } = require('../helpers');
+const samples = require('../../data/sample_calls.json');
 
 beforeEach(reset);
 

@@ -9,7 +9,7 @@
 
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
-const { invalid } = require('./errors');
+const { invalid } = require('../lib/errors');
 
 // No type coercion: "1" and 1 are different things, and a model that sends the wrong
 // type should hear about it rather than have it guessed.

@@ -4,7 +4,7 @@
 // "now" is 2026-12-21T10:00 IST (meta.json).
 
 const { test, beforeEach } = require('node:test');
-const { app, request, call, reset, logLines, expectError, expectOk, assert } = require('./helpers');
+const { app, request, call, reset, logLines, expectError, expectOk, assert } = require('../helpers');
 
 beforeEach(reset);
 

@@ -3,7 +3,7 @@
 // Malformed requests: every one must get the JSON error envelope, never HTML or a crash.
 
 const { test, beforeEach } = require('node:test');
-const { app, request, call, reset, expectError, expectOk, assert } = require('./helpers');
+const { app, request, call, reset, expectError, expectOk, assert } = require('../helpers');
 
 beforeEach(reset);
 

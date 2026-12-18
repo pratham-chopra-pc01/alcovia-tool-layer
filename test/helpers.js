@@ -14,7 +14,7 @@ process.env.ACTIONS_LOG = path.join(os.tmpdir(), `alcovia-test-${process.pid}.js
 console.warn = () => {}; // silence expected data-cleaning warnings in test output
 
 const request = require('supertest');
-const app = require('../src/server');
+const app = require('../src/app');
 
 /** POST /tools/<tool> and return the JSON body. */
 const call = async (tool, caller_id, role, args = {}) =>

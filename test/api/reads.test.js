@@ -3,7 +3,7 @@
 // Read tools against the data traps found in the dataset (see README "What I found").
 
 const { test, beforeEach } = require('node:test');
-const { call, reset, expectError, expectOk, assert } = require('./helpers');
+const { call, reset, expectError, expectOk, assert } = require('../helpers');
 
 beforeEach(reset);
 

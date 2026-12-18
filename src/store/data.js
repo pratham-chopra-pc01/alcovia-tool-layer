@@ -12,10 +12,8 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseDateTime, toIST, normaliseDate } = require('./time');
-
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
-const LOG_PATH = process.env.ACTIONS_LOG || path.join(__dirname, '..', 'actions_log.jsonl');
+const { parseDateTime, toIST, normaliseDate } = require('../lib/time');
+const { dataDir: DATA_DIR, actionsLog: LOG_PATH } = require('../config');
 
 /** The single source of truth. Mutated in place so every module sees the same object. */
 const db = {};

@@ -3,10 +3,10 @@
 // Privacy: the rule that caps the score at 50% if broken. Tested exhaustively, not by example.
 
 const { test, beforeEach } = require('node:test');
-const { call, reset, expectError, expectOk, assert } = require('./helpers');
-const students = require('../data/students.json');
-const parents = require('../data/parents.json');
-const coaches = require('../data/coaches.json');
+const { call, reset, expectError, expectOk, assert } = require('../helpers');
+const students = require('../../data/students.json');
+const parents = require('../../data/parents.json');
+const coaches = require('../../data/coaches.json');
 
 beforeEach(reset);
 
@@ -98,7 +98,7 @@ test('actions on another family\'s student are refused and not logged', async ()
   expectError(await call('reschedule_session', 'P001', 'parent', { session_id: 'S005', new_datetime: '2026-12-28T17:30:00+05:30' }), 'forbidden');
   expectError(await call('escalate_to_coach', 'P001', 'parent', { student_id: 'ST002', reason: 'other', summary: 'x' }), 'forbidden');
   expectError(await call('log_feedback', 'ST005', 'teen', { student_id: 'ST006', text: 'sibling' }), 'forbidden');
-  const { logLines } = require('./helpers');
+  const { logLines } = require('../helpers');
   assert.equal(logLines().length, 0);
 });
 

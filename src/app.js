@@ -9,13 +9,14 @@
  */
 
 const express = require('express');
+const { bodyLimit } = require('./config');
 const { runTool, catalog } = require('./tools');
-const { reset } = require('./data');
-const { ToolError, HTTP_STATUS, notFound, invalid } = require('./errors');
+const { reset } = require('./store/data');
+const { ToolError, HTTP_STATUS, notFound, invalid } = require('./lib/errors');
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '10kb' })); // tool calls are small; a 10 kb cap stops oversized bodies early
+app.use(express.json({ limit: bodyLimit })); // oversized bodies are refused before parsing
 
 const fail = (res, err) =>
   res.status(HTTP_STATUS[err.code] ?? 400).json({ ok: false, error: { code: err.code, message: err.message } });
@@ -50,9 +51,5 @@ app.use((err, req, res, next) => {
   });
 });
 
-if (require.main === module) {
-  const port = Number(process.env.PORT) || 3000;
-  app.listen(port, () => console.log(`Alcovia tool layer on http://localhost:${port}`));
-}
 
 module.exports = app;

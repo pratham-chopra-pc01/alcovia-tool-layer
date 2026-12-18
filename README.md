@@ -4,17 +4,33 @@ Eight permission-checked tools for the Alcovia assistant, over HTTP. Node 20+, E
 
 ```bash
 npm install && npm start      # http://localhost:3000  (PORT=... to change)
-npm test                      # 79 tests, node:test + supertest
+npm test                      # 83 tests, node:test + supertest
 ```
 
 `GET /tools` · `POST /tools/<name>` · `POST /reset`. State is in memory; a restart equals `/reset`.
 
 ## How it is built
 
-`src/tools.js` is the one path every call takes: known tool → valid body → real caller → valid args → handler.
-Privacy lives only in `src/auth.js` (teen → self, parent → own children, coach → assigned students; both files must agree on a link, so a broken link fails closed).
-Responses are built from explicit field lists, never by passing records through, so phones, emails, `internal_note`, `mentor_id` and `logged_by` cannot leak. Data is cleaned once at load (`src/data.js`).
-Argument schemas are the same objects `GET /tools` publishes, so documentation and enforcement cannot drift.
+```
+src/
+  index.js              start the server (npm start)
+  app.js                routes + error middleware; no business rules
+  config.js             env settings and every policy number
+  auth/access.js        privacy: who may act for which student (the only place)
+  validation/validate.js  request envelope + argument checks (Ajv)
+  store/data.js         load, clean, reset, action log
+  lib/                  errors.js, time.js (IST helpers)
+  tools/index.js        registry + the one call path: tool -> envelope -> caller -> args -> handler
+  tools/shared.js       schema fragments, output allowlists, ids
+  tools/<tool>.js       one file per tool: description, schema, handler
+test/
+  api/                  samples, envelope, privacy, reads, actions (over HTTP)
+  unit/                 time helpers
+```
+
+Privacy is decided only in `auth/access.js` (teen → self, parent → own children, coach → assigned students). Both files must agree on a link, so a broken link fails closed.
+Responses are built from explicit field lists, never by passing records through, so phones, emails, `internal_note`, `mentor_id` and `logged_by` cannot leak.
+The argument schemas are the same objects `GET /tools` publishes, so the documentation and the enforcement cannot drift apart.
 
 ## What I found in the data, and what I did
 
@@ -33,7 +49,7 @@ Argument schemas are the same objects `GET /tools` publishes, so documentation a
 
 - **Errors:** unknown id → `not_found`; a real student of another family → `forbidden` (ids are sequential, existence is not private). A real caller id under the wrong role → `forbidden`. Business-rule refusals → `invalid_request` with the reason. `student_id` may be omitted when the caller has one student; with several → `needs_clarification`.
 - **Rescheduling rules:** F017's 12 h notice applies to both the old and the new time. At most 3 successful reschedules per student per IST calendar month. Refused during the winter break (F016) and on overlap with the student's own sessions or the mentor's (the mentor message names no other student).
-- **Assumed, not in the data:** sessions run 08:00–21:00 IST and may be moved at most 90 days ahead. Both are constants in `RESCHEDULE`.
+- **Assumed, not in the data:** sessions run 08:00–21:00 IST and may be moved at most 90 days ahead. Both are constants in `src/config.js`.
 - **Strict input:** unknown args are rejected (not ignored), there is no type coercion, `new_datetime` needs seconds and an offset. `null` means "not given". Strings are trimmed, so blanks fail.
 - **HTTP status** follows the code (400/403/404/422) but the body is the contract. Unexpected errors return 500 with `invalid_request` (the contract has no internal code) and no stack trace.
 - **Not done, on purpose:** no database, no auth (identity arrives authenticated), no rate limiting, no idempotency keys. FAQ search is a small keyword scorer; `minisearch` is the upgrade if the FAQ set grows.
