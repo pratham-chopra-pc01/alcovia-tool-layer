@@ -9,6 +9,8 @@ npm test                      # 83 tests, node:test + supertest
 
 `GET /tools` · `POST /tools/<name>` · `POST /reset`. State is in memory; a restart equals `/reset`.
 
+Live demo: https://alcovia-tool-layer-cax2.onrender.com/tools (free tier: the first call after idle can take about a minute).
+
 ## How it is built
 
 ```
